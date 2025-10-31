@@ -1,0 +1,81 @@
+<html>
+    <head>
+        <title>Add Contact</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script src="config.js"></script>
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="bootstrap-5.3.8-dist/css/bootstrap.min.css">
+    </head>
+    <body>
+        <nav class="navbar bg-body-tertiary">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="index.html">
+                <img src="images/icon.png" alt="Logo" width="30" height="24" class="d-inline-block align-text-top">
+                ContactBook+
+                </a>
+            </div>
+        </nav>
+
+        <div class="container">
+            <h1>Add Contact</h1>
+            <form id="editForm">
+                <div class="mb-3">
+                <label for="firstname" class="form-label">First Name:</label>
+                <input type="text" class="form-control" id="firstname" name="firstname" required>
+                </div>
+                <div class="mb-3">
+                <label for="lastname" class="form-label">Last Name:</label>
+                <input type="text" class="form-control" id="lastname" name="lastname" required>
+                </div>
+                <div class="mb-3">
+                <label for="mobile" class="form-label">Mobile:</label>
+                <input type="text" class="form-control" id="mobile" name="mobile" required>
+                </div>
+                <div class="mb-3">
+                <label for="email" class="form-label">E-mail:</label>
+                <input type="text" class="form-control" id="email" name="email" required>
+                </div>
+                <label for="avatar">Select Avatar:</label>
+                <input type="file" id="avatar" class="btn btn-outline-secondary" name="avatar" required>
+                <br>
+                <button type="submit" class="btn btn-outline-success" id="submitBtn">Add Contact</button>
+            </form>
+            <br>
+            <button type="button" class="btn btn-outline-primary" id="homeLink">Home</button>
+        </div>
+        <script>
+            document.getElementById("submitBtn").addEventListener("click", submitForm);
+            document.getElementById("homeLink").addEventListener("click", homeLink);
+
+            function submitForm(e){
+                e.preventDefault();
+
+                const formData = new FormData(document.querySelector('#editForm'));
+                formData.append('apiKey', apiKey);
+
+                fetch(rootPath + "controller/insert-contact/", {
+                    method: 'POST',
+                    headers: {'Accept': 'application/json, *.*'},
+                    body: formData
+                })
+                .then(function(response){
+                    return response.text();
+                })
+                .then(function(data){
+                    if(data == "1"){
+                        alert("Contact added successfully");
+                        //link to homepage
+                        }else{
+                            alert("Error adding contact" + data);
+                            homeLink();
+                        }
+                });
+            }
+
+            function homeLink(){
+                window.open("index.html", "_self");
+            }
+        </script>
+    </body>
+</html>

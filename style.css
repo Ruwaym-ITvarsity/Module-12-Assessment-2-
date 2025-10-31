@@ -1,0 +1,73 @@
+html,body{
+    font-size: 14px;
+    box-sizing: border-box;
+    background-image: url(images/background.jpg);
+    background-position: center;
+}
+nav{
+    border-bottom-left-radius: 18px;
+    border-bottom-right-radius: 18px;
+    height: 80px;
+    box-shadow: 0 0 15px orange;
+}
+.container-fluid{
+    margin: 0 auto !important;
+    justify-content: center !important;
+    align-items: center !important;
+    font-weight: 600 !important;
+}
+.container{
+    width: 20vw !important;
+    margin: 10vh auto;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    justify-content: center;
+    align-items: center;
+    border-radius: 18px;
+    background-image: linear-gradient(0deg, #fff, #f3f3f3);
+    /*box-shadow: -6px -6px 16px rgba(100, 200, 255, 0.4),
+    /* The "dark" shadow 
+    6px 6px 16px rgba(0, 50, 150, 0.3);*/
+      box-shadow:
+    2px 2px 0px rgba(255, 165, 0, 0.5),
+    4px 4px 0px rgba(255, 165, 0, 0.5),
+    6px 6px 0px rgba(255, 165, 0, 0.5),
+    8px 8px 0px rgba(255, 165, 0, 0.5),
+    -4px -4px 16px rgba(255, 165, 0, 0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#buttons{
+    flex-direction: row !important;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    gap: 10px;
+}
+table, tr > td{
+    margin-top: 15px;
+}
+.table{
+    width: 100% !important;
+}
+.info img{
+    border-radius: 50%;
+}
+#submitApiKey,
+#homeLink,
+#editContact,
+#deleteContact{
+    margin-bottom: 15px;
+}
+
+#editForm > input,
+#avatarImage{
+    margin: 8px auto;
+}
+
+@media screen and (max-width: 640px){
+    .container{
+        width: 95vw !important;
+    }
+}
